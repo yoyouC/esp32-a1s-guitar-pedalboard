@@ -1,0 +1,26 @@
+# Cache-sensitive DSP and metering hot code, including instruction literals.
+[mapping:pedal_realtime]
+archive: libpedal_dsp.a
+entries:
+    # The compiler can emit the recurrent tick out of line.
+    overdrive (noflash_text)
+    cab (noflash_text)
+    pedal:pedal_chain_process (noflash_text)
+    pedal:pedal_process_pcm (noflash_text)
+    pedal:pedal_chain_bypassed (noflash_text)
+    pedal:pedal_pcm_to_float (noflash_text)
+    pedal:pedal_float_to_pcm (noflash_text)
+    dynamics (noflash_text)
+    metrics (noflash_text)
+    eq:process_bank (noflash_text)
+    eq:pedal_eq_process (noflash_text)
+    eq:pedal_eq_transitioning (noflash_text)
+    eq:matches (noflash_text)
+    # Space effects combine frequent PSRAM accesses with DSP instruction fetches.
+    # Keep the hot object and its small line-length table out of shared flash cache.
+    space (noflash)
+    # Only linked into measurement builds when referenced.
+    profile:pedal_profile_begin_block (noflash_text)
+    profile:pedal_profile_start (noflash_text)
+    profile:pedal_profile_end (noflash_text)
+    profile:pedal_profile_finish_block (noflash_text)

@@ -1,0 +1,26 @@
+[mapping:asato_realtime]
+archive: libpedal_dsp.a
+entries:
+    engine:asato_engine_front (noflash_text)
+    registry:asato_model_process (noflash_text)
+    engine:asato_engine_custom (noflash_text)
+    pedal:pedal_chain_transitioning (noflash_text)
+    pedal:pedal_chain_dynamics (noflash_text)
+
+[mapping:asato_board_io]
+archive: libboard_a1s.a
+entries:
+    board_a1s:board_a1s_read (noflash_text)
+    board_a1s:board_a1s_write (noflash_text)
+    board_a1s:board_a1s_status (noflash_text)
+
+[mapping:asato_loop_io]
+archive: libaudio_engine.a
+entries:
+    loop_source:loop_source_process (noflash_text)
+
+[mapping:asato_i2s_io]
+archive: libesp_driver_i2s.a
+entries:
+    i2s_common:i2s_channel_read (noflash_text)
+    i2s_common:i2s_channel_write (noflash_text)

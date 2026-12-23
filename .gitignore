@@ -1,0 +1,14 @@
+.DS_Store
+.venv*/
+.env*
+__pycache__/
+*.pyc
+build/
+local/
+*.log
+firmware/managed_components/
+firmware/sdkconfig*
+!firmware/sdkconfig.defaults*
+*.bin
+*.elf
+*.map

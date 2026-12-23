@@ -1,0 +1,23 @@
+# Resolve an explicit checkout, shared by host tests and every ESP-IDF configuration.
+if(NOT DEFINED PEDAL_CORE_DIR)
+    if(DEFINED ENV{PEDAL_CORE_DIR})
+        set(PEDAL_CORE_DIR "$ENV{PEDAL_CORE_DIR}")
+    else()
+        get_filename_component(PEDAL_CORE_DIR "${CMAKE_CURRENT_LIST_DIR}/../pedalboard-dsp-core" ABSOLUTE)
+    endif()
+endif()
+set(lockfile "${CMAKE_CURRENT_LIST_DIR}/core.lock")
+file(STRINGS "${lockfile}" PEDAL_CORE_SHA LIMIT_COUNT 1)
+if(NOT CMAKE_SCRIPT_MODE_FILE)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${lockfile}")
+endif()
+if(NOT PEDAL_CORE_VERIFIED)
+    execute_process(COMMAND git -C "${PEDAL_CORE_DIR}" rev-parse HEAD
+                    OUTPUT_VARIABLE revision OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE revision_error)
+    execute_process(COMMAND git -C "${PEDAL_CORE_DIR}" status --porcelain
+                    OUTPUT_VARIABLE modified OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE status_error)
+    if(revision_error OR status_error OR modified OR NOT revision STREQUAL PEDAL_CORE_SHA)
+        message(FATAL_ERROR "Expected clean pedalboard-dsp-core at ${PEDAL_CORE_SHA} in ${PEDAL_CORE_DIR}. Check PEDAL_CORE_DIR.")
+    endif()
+    set(PEDAL_CORE_VERIFIED TRUE)
+endif()

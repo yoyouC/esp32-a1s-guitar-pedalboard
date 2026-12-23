@@ -1,0 +1,2 @@
+# Only for D0WD-V3 and later. IDF drops the rev1 PSRAM workaround.
+CONFIG_ESP32_REV_MIN_3=y

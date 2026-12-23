@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PEDAL_CORE_DIR="${PEDAL_CORE_DIR:-$PWD/../pedalboard-dsp-core}"
+export PEDAL_HOST_PYTHON="${PEDAL_HOST_PYTHON:-$PWD/.venv-host/bin/python}"
+export PEDAL_IDF_PATH="${PEDAL_IDF_PATH:-$HOME/esp/esp-idf-v5.5.6}"
+case "${1:-}" in
+    setup)
+        python3 -m venv .venv-host
+        "$PEDAL_HOST_PYTHON" -m pip install -r requirements.txt
+        exit ;;
+    test) exec bash tests/mygo/run.sh ;;
+    preset) shift; exec "$PEDAL_HOST_PYTHON" tools/mygo/presets.py "$@" ;;
+    build-lcd-v3) board=OFF ;;
+    build-y4-v3) board=ON ;;
+    *) echo "Usage: ./pedal setup|test|preset|build-lcd-v3|build-y4-v3"; exit 2 ;;
+esac
+out="$PWD/firmware/build/${1#build-}"
+core="$PEDAL_CORE_DIR"
+if [[ "$(git -C "$core" rev-parse HEAD)" != "$(cat core.lock)" || -n "$(git -C "$core" status --porcelain)" ]]; then
+    echo "Expected clean pedalboard-dsp-core at $(cat core.lock)" >&2
+    exit 1
+fi
+"$PEDAL_HOST_PYTHON" tools/catalog.py --check
+"$PEDAL_HOST_PYTHON" "$core/tools/generate_cabinet.py" --assets "${PEDAL_CAB_ASSETS:-$core/dsp/assets/cabinet}" --output "$out/cab"
+set +u
+source "$PEDAL_IDF_PATH/export.sh" >/dev/null
+set -u
+[[ "$(idf.py --version)" == *"5.5.6"* ]] || { echo "ESP-IDF 5.5.6 required"; exit 1; }
+cd firmware
+idf.py -B "$out" -DSDKCONFIG="$out/sdkconfig" \
+    -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.spi-flash;sdkconfig.defaults.asato-rt;sdkconfig.defaults.esr13-v3" \
+    -DPEDAL_BOARD_Y4="$board" reconfigure build

@@ -1,0 +1,1236 @@
+{
+  "slots": [
+    {
+      "id": "noise_gate",
+      "name": "Noise Gate",
+      "order": 1,
+      "modelLane": null,
+      "bootWire": null,
+      "enablePath": "noise_gate.enabled",
+      "jsonModel": "gate_v1",
+      "modelKeys": [
+        "gate_v1"
+      ],
+      "bootKey": "gate_v1",
+      "label": "GATE",
+      "title": "噪声门"
+    },
+    {
+      "id": "compressor",
+      "name": "Compressor",
+      "order": 2,
+      "modelLane": 0,
+      "bootWire": 0,
+      "enablePath": "compressor.enabled",
+      "jsonModel": "compressor_v1",
+      "modelKeys": [
+        "compressor_v1",
+        "optical",
+        "fet",
+        "dyna"
+      ],
+      "bootKey": "compressor_v1",
+      "label": "COMP",
+      "title": "压缩"
+    },
+    {
+      "id": "overdrive",
+      "name": "OD1",
+      "order": 3,
+      "modelLane": 1,
+      "bootWire": 53,
+      "enablePath": "overdrive.enabled",
+      "jsonModel": "esr13_od",
+      "modelKeys": [
+        "open_drive",
+        "open_clip"
+      ],
+      "bootKey": "open_drive",
+      "label": "OD1",
+      "title": "过载 1"
+    },
+    {
+      "id": "overdrive2",
+      "name": "OD2",
+      "order": 4,
+      "modelLane": 3,
+      "bootWire": 54,
+      "enablePath": "overdrive2.enabled",
+      "jsonModel": "esr13_od",
+      "modelKeys": [
+        "open_drive",
+        "open_clip"
+      ],
+      "bootKey": "open_clip",
+      "label": "OD2",
+      "title": "过载 2"
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "order": 5,
+      "modelLane": 2,
+      "bootWire": 55,
+      "enablePath": "amp.enabled",
+      "jsonModel": "esr13_amp",
+      "modelKeys": [
+        "open_clean",
+        "open_crunch"
+      ],
+      "bootKey": "open_clean",
+      "label": "AMP",
+      "title": "箱头"
+    },
+    {
+      "id": "cab",
+      "name": "Cab",
+      "order": 6,
+      "modelLane": null,
+      "bootWire": null,
+      "enablePath": "cab.enabled",
+      "jsonModel": "open_1x12",
+      "modelKeys": [
+        "open_1x12",
+        "open_2x12",
+        "closed_4x12"
+      ],
+      "bootKey": "open_1x12",
+      "label": "CAB",
+      "title": "箱体"
+    },
+    {
+      "id": "eq",
+      "name": "EQ",
+      "order": 7,
+      "modelLane": null,
+      "bootWire": null,
+      "enablePath": "eq.enabled",
+      "jsonModel": "eq_v1",
+      "modelKeys": [
+        "eq_v1"
+      ],
+      "bootKey": "eq_v1",
+      "label": "EQ",
+      "title": "均衡"
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "order": 8,
+      "modelLane": 4,
+      "bootWire": 0,
+      "enablePath": "chorus.enabled",
+      "jsonModel": "chorus_v1",
+      "modelKeys": [
+        "chorus_v1",
+        "classic_chorus",
+        "dimension",
+        "tri_chorus"
+      ],
+      "bootKey": "chorus_v1",
+      "label": "CHO",
+      "title": "合唱"
+    },
+    {
+      "id": "delay",
+      "name": "Delay",
+      "order": 9,
+      "modelLane": 5,
+      "bootWire": 0,
+      "enablePath": "delay.enabled",
+      "jsonModel": "delay_v1",
+      "modelKeys": [
+        "delay_v1",
+        "digital_delay",
+        "analog_delay",
+        "dynamic_delay"
+      ],
+      "bootKey": "delay_v1",
+      "label": "DLY",
+      "title": "延迟"
+    },
+    {
+      "id": "reverb",
+      "name": "Reverb",
+      "order": 10,
+      "modelLane": 6,
+      "bootWire": 0,
+      "enablePath": "reverb.enabled",
+      "jsonModel": "reverb_v1",
+      "modelKeys": [
+        "reverb_v1",
+        "room",
+        "plate",
+        "spring"
+      ],
+      "bootKey": "reverb_v1",
+      "label": "REV",
+      "title": "混响"
+    }
+  ],
+  "models": {
+    "gate_v1": {
+      "name": "Noise Gate",
+      "wire": null,
+      "controls": [
+        {
+          "name": "Threshold",
+          "field": "threshold_dbfs",
+          "type": "integer",
+          "min": -80,
+          "max": -20,
+          "step": 1,
+          "default": -55,
+          "unit": "dBFS"
+        }
+      ],
+      "short": "NOISE GATE"
+    },
+    "compressor_v1": {
+      "name": "原版 Compressor",
+      "wire": 0,
+      "controls": [],
+      "short": "原版"
+    },
+    "optical": {
+      "name": "Optical",
+      "wire": 41,
+      "controls": [
+        {
+          "name": "Peak Reduction",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.8,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Gain",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.36,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.9,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "OPTICAL"
+    },
+    "fet": {
+      "name": "FET",
+      "wire": 42,
+      "controls": [
+        {
+          "name": "Input",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.32,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Attack",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.4,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0.041666666666666664,
+            "max": 1,
+            "unit": "ms",
+            "step": 0.020833333333333332
+          }
+        },
+        {
+          "name": "Release",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.2,
+          "uiStep": 0.001,
+          "display": {
+            "min": 40,
+            "max": 500,
+            "unit": "ms",
+            "step": 1
+          }
+        },
+        {
+          "name": "Ratio",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.22,
+          "uiStep": 0.001,
+          "display": {
+            "min": 2,
+            "max": 20,
+            "unit": ":1",
+            "step": 0.1
+          }
+        },
+        {
+          "name": "Output",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.38,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "FET"
+    },
+    "dyna": {
+      "name": "Dyna Comp",
+      "wire": 43,
+      "controls": [
+        {
+          "name": "Sensitivity",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.54,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Output",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.33,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "DYNA COMP"
+    },
+    "open_drive": {
+      "wire": 53,
+      "name": "Open Drive",
+      "short": "DRIVE",
+      "controls": [
+        {
+          "name": "Drive",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.55,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Level",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    "open_clip": {
+      "wire": 54,
+      "name": "Open Clip",
+      "short": "CLIP",
+      "controls": [
+        {
+          "name": "Drive",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.32,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Level",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.35,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    "open_clean": {
+      "wire": 55,
+      "name": "Open Clean",
+      "short": "CLEAN",
+      "controls": [
+        {
+          "name": "Gain",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.3,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Level",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.55,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    "open_crunch": {
+      "wire": 56,
+      "name": "Open Crunch",
+      "short": "CRUNCH",
+      "controls": [
+        {
+          "name": "Gain",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.55,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Level",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.4,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    "open_1x12": {
+      "wire": null,
+      "controls": [],
+      "name": "Open 1X12",
+      "short": "OPEN 1X12",
+      "jsonValue": "open_1x12",
+      "spec": "Open 1X12",
+      "mic": "Darwin's Cat"
+    },
+    "open_2x12": {
+      "wire": null,
+      "controls": [],
+      "name": "Open 2X12",
+      "short": "OPEN 2X12",
+      "jsonValue": "open_2x12",
+      "spec": "Open 2X12",
+      "mic": "Darwin's Cat"
+    },
+    "closed_4x12": {
+      "wire": null,
+      "controls": [],
+      "name": "Closed 4X12",
+      "short": "CLOSED 4X12",
+      "jsonValue": "closed_4x12",
+      "spec": "Closed 4X12",
+      "mic": "Darwin's Cat"
+    },
+    "eq_v1": {
+      "name": "5-band EQ",
+      "wire": null,
+      "controls": [
+        {
+          "name": "80 Hz",
+          "field": "gains_db.80",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        },
+        {
+          "name": "250 Hz",
+          "field": "gains_db.250",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        },
+        {
+          "name": "800 Hz",
+          "field": "gains_db.800",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        },
+        {
+          "name": "2500 Hz",
+          "field": "gains_db.2500",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        },
+        {
+          "name": "6000 Hz",
+          "field": "gains_db.6000",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        }
+      ],
+      "short": "5-BAND"
+    },
+    "chorus_v1": {
+      "wire": 0,
+      "name": "Chorus",
+      "short": "CHORUS",
+      "controls": [
+        {
+          "name": "Rate",
+          "field": "rate_mhz",
+          "type": "integer",
+          "min": 100,
+          "max": 5000,
+          "step": 49,
+          "default": 800,
+          "unit": "mHz",
+          "display": {
+            "unit": "Hz",
+            "factor": 0.001
+          }
+        },
+        {
+          "name": "Depth",
+          "field": "depth_pct",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 40,
+          "unit": "%"
+        },
+        {
+          "name": "Mix",
+          "field": "mix_pct",
+          "type": "integer",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 30,
+          "unit": "%"
+        }
+      ]
+    },
+    "classic_chorus": {
+      "name": "Classic Chorus",
+      "wire": 44,
+      "controls": [
+        {
+          "name": "Rate",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.16,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0.1,
+            "max": 5,
+            "unit": "Hz"
+          }
+        },
+        {
+          "name": "Depth",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.46,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.64,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "CLASSIC"
+    },
+    "dimension": {
+      "name": "Dimension",
+      "wire": 45,
+      "controls": [
+        {
+          "name": "Rate",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.09,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0.1,
+            "max": 5,
+            "unit": "Hz"
+          }
+        },
+        {
+          "name": "Depth",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.69,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "DIMENSION"
+    },
+    "tri_chorus": {
+      "name": "Tri-Chorus",
+      "wire": 46,
+      "controls": [
+        {
+          "name": "Rate",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.12,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0.1,
+            "max": 5,
+            "unit": "Hz"
+          }
+        },
+        {
+          "name": "Depth",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.59,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.72,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "TRI-CHO"
+    },
+    "delay_v1": {
+      "wire": 0,
+      "name": "Delay",
+      "short": "DELAY",
+      "controls": [
+        {
+          "name": "Time",
+          "field": "time_ms",
+          "type": "integer",
+          "min": 20,
+          "max": 500,
+          "step": 1,
+          "default": 250,
+          "unit": "ms"
+        },
+        {
+          "name": "Feedback",
+          "field": "feedback_pct",
+          "type": "integer",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "default": 25,
+          "unit": "%"
+        },
+        {
+          "name": "Mix",
+          "field": "mix_pct",
+          "type": "integer",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 20,
+          "unit": "%"
+        }
+      ]
+    },
+    "digital_delay": {
+      "name": "Digital Delay",
+      "wire": 47,
+      "controls": [
+        {
+          "name": "Time",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 20,
+            "max": 500,
+            "unit": "ms",
+            "step": 1,
+            "roundToNearestMs": true
+          }
+        },
+        {
+          "name": "Feedback",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.35,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 80,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.45,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "DIGITAL"
+    },
+    "analog_delay": {
+      "name": "Analog Delay",
+      "wire": 48,
+      "controls": [
+        {
+          "name": "Time",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.56,
+          "uiStep": 0.001,
+          "display": {
+            "min": 20,
+            "max": 500,
+            "unit": "ms",
+            "step": 1,
+            "roundToNearestMs": true
+          }
+        },
+        {
+          "name": "Feedback",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.52,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 80,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.48,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.52,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "ANALOG"
+    },
+    "dynamic_delay": {
+      "name": "Dynamic Delay",
+      "wire": 49,
+      "controls": [
+        {
+          "name": "Time",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.7,
+          "uiStep": 0.001,
+          "display": {
+            "min": 20,
+            "max": 500,
+            "unit": "ms",
+            "step": 1,
+            "roundToNearestMs": true
+          }
+        },
+        {
+          "name": "Feedback",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.55,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 80,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Ducking",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.75,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Release",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.4,
+          "uiStep": 0.001,
+          "display": {
+            "min": 50,
+            "max": 800,
+            "unit": "ms"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.6,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "DYNAMIC"
+    },
+    "reverb_v1": {
+      "name": "原版 Reverb",
+      "wire": 0,
+      "controls": [
+        {
+          "name": "Decay",
+          "field": "decay_ms",
+          "type": "integer",
+          "min": 200,
+          "max": 2500,
+          "step": 1,
+          "default": 1000,
+          "unit": "ms"
+        },
+        {
+          "name": "Mix",
+          "field": "mix_pct",
+          "type": "integer",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 15,
+          "unit": "%"
+        }
+      ],
+      "short": "原版"
+    },
+    "room": {
+      "name": "Room",
+      "wire": 50,
+      "controls": [
+        {
+          "name": "Decay",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.2,
+          "uiStep": 0.001,
+          "display": {
+            "min": 200,
+            "max": 2500,
+            "unit": "ms"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.58,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.36,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "ROOM"
+    },
+    "plate": {
+      "name": "Plate",
+      "wire": 51,
+      "controls": [
+        {
+          "name": "Decay",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.62,
+          "uiStep": 0.001,
+          "display": {
+            "min": 200,
+            "max": 2500,
+            "unit": "ms"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.78,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.43,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "PLATE"
+    },
+    "spring": {
+      "name": "Spring",
+      "wire": 52,
+      "controls": [
+        {
+          "name": "Decay",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.43,
+          "uiStep": 0.001,
+          "display": {
+            "min": 200,
+            "max": 2500,
+            "unit": "ms"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.65,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.46,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 50,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "SPRING"
+    }
+  },
+  "characters": [
+    "迷",
+    "星",
+    "叫",
+    "子",
+    "音",
+    "空",
+    "雨",
+    "宿",
+    "夜",
+    "行",
+    "光",
+    "灯",
+    "火",
+    "影",
+    "春",
+    "日",
+    "碧",
+    "天",
+    "青",
+    "月",
+    "花",
+    "風",
+    "海",
+    "雫",
+    "詩",
+    "歌",
+    "声",
+    "心",
+    "道",
+    "夢",
+    "絆",
+    "走",
+    "揺",
+    "歪",
+    "砕",
+    "響",
+    "鳴",
+    "想",
+    "君",
+    "舞",
+    "波",
+    "跡",
+    "路",
+    "色",
+    "白",
+    "名",
+    "無",
+    "壱",
+    "栞",
+    "鈴",
+    "伴",
+    "超"
+  ]
+}

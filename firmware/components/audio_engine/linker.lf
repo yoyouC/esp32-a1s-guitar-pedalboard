@@ -1,0 +1,4 @@
+[mapping:audio_engine_realtime]
+archive: libaudio_engine.a
+entries:
+    audio_engine:audio_task (noflash_text)
