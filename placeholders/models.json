@@ -1,0 +1,182 @@
+{
+  "comp": {
+    "label": "Asato Compressor",
+    "slot": "COMP",
+    "try_instead": "optical"
+  },
+  "comp-cn1": {
+    "label": "Compressor CN1 · ESR5",
+    "slot": "COMP",
+    "try_instead": "optical"
+  },
+  "od1": {
+    "label": "Asato OD1",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "od2": {
+    "label": "Asato OD2",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "bb": {
+    "label": "TEALBREAKER BB",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "hm": {
+    "label": "HALFMAN",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "hizumi": {
+    "label": "Hizumi HZM-1.0",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_clip"
+  },
+  "tk_od1_main": {
+    "label": "Tone King OD-1 · Main",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "tk_od1_quality": {
+    "label": "Tone King OD-1 · Quality",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "tk_od1_mini": {
+    "label": "Tone King OD-1 · Mini",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_drive"
+  },
+  "ehx_soul_food": {
+    "label": "EHX Soul Food",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_svf"
+  },
+  "suhr_riot": {
+    "label": "Suhr Riot",
+    "slot": "OD1 / OD2",
+    "try_instead": "open_clip"
+  },
+  "a2": {
+    "label": "Asato Amp 2 Thick",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "amp3": {
+    "label": "Asato Amp 3 Lead",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "ac20": {
+    "label": "Morgan AC20",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "fender": {
+    "label": "Fender Bright On",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "henson_amp2": {
+    "label": "Henson Amp 2 Ch. I",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "henson_amp3": {
+    "label": "Henson Amp 3",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "lead": {
+    "label": "Tone King Lead",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "mesa": {
+    "label": "Mesa IIC+ Lead",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "rhythm": {
+    "label": "Tone King Rhythm",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "supro": {
+    "label": "Supro Black Magick",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "laney_vc30_clean": {
+    "label": "Laney VC30 Clean",
+    "slot": "AMP",
+    "try_instead": "open_clean"
+  },
+  "laney_vc30_drive": {
+    "label": "Laney VC30 Drive",
+    "slot": "AMP",
+    "try_instead": "open_crunch"
+  },
+  "tf_dc30_r121": {
+    "label": "DC30 G12H · R121",
+    "slot": "CAB",
+    "try_instead": "open_2x12"
+  },
+  "tf_dc30_u87": {
+    "label": "DC30 G12H · U87",
+    "slot": "CAB",
+    "try_instead": "open_2x12"
+  },
+  "tf_71_g12h": {
+    "label": "’71 Marshall G12H B",
+    "slot": "CAB",
+    "try_instead": "open_1x12"
+  },
+  "tf_orange_v30": {
+    "label": "Orange 4×12 V30",
+    "slot": "CAB",
+    "try_instead": "closed_4x12"
+  },
+  "fender_1x12": {
+    "label": "Fender 1×12 · ’66 DR",
+    "slot": "CAB",
+    "try_instead": "open_1x12"
+  },
+  "tf_prince_62": {
+    "label": "’62 Staple Princeton",
+    "slot": "CAB",
+    "try_instead": "open_1x12"
+  },
+  "tf_mesa_evm12l": {
+    "label": "Mesa 1×12 EVM12L",
+    "slot": "CAB",
+    "try_instead": "open_1x12"
+  },
+  "tf_jtm50_green": {
+    "label": "JTM50 Bluesbreaker",
+    "slot": "CAB",
+    "try_instead": "open_1x12"
+  },
+  "vox_2x12": {
+    "label": "Vox 2×12 · Blue",
+    "slot": "CAB",
+    "try_instead": "open_2x12"
+  },
+  "marshall_4x12": {
+    "label": "’71 Marshall G12M A",
+    "slot": "CAB",
+    "try_instead": "closed_4x12"
+  },
+  "asato.chorus": {
+    "label": "Asato Chorus",
+    "slot": "CHO",
+    "try_instead": "chorus_v1"
+  },
+  "asato.echo": {
+    "label": "Asato Echo",
+    "slot": "DLY",
+    "try_instead": "delay_v1"
+  }
+}

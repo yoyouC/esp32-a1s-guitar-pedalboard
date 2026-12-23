@@ -301,12 +301,7 @@ static cJSON *status_json(void)
 #endif
     cJSON_AddBoolToObject(json, "module_profile_enabled", PEDAL_MODULE_PROFILE);
     cJSON_AddBoolToObject(json, "monitor_optimized", PEDAL_MONITOR_OPTIMIZED);
-    cJSON_AddBoolToObject(json, "handoff_shared_lut", PEDAL_HANDOFF_SHARED_LUT);
-    cJSON_AddBoolToObject(json, "marshall_qat_literal", PEDAL_MARSHALL_QAT_LITERAL);
-    cJSON_AddNumberToObject(json, "fp32_ram_mask", PEDAL_FP32_RAM_MASK);
-    cJSON_AddNumberToObject(json, "fp32_ram_bytes", pedal_model_fp32_ram_bytes());
-    cJSON_AddNumberToObject(json, "marshall_qat_expanded_bytes", pedal_model_expanded_weight_bytes());
-    cJSON_AddNumberToObject(json, "marshall_qat_init_cycles", pedal_target_model_init_cycles);
+    cJSON_AddStringToObject(json, "catalog", "open-v1");
 #if PEDAL_MODULE_PROFILE
     static pedal_profile_report_t s_report;
     audio_profile_snapshot(&s_report);

@@ -51,6 +51,20 @@ def run(b, folder):
     info = b.cli("list")
     assert len(info["presets"]) == 10 and info["current"] == 1 and info["writable"]
     assert len(info["characters"]) == 52 and info["capacity"] == 32
+    fixtures = sorted(Path("presets").glob("*.json"))
+    assert len(fixtures) == 9
+    for file in fixtures:
+        saved = json.loads(file.read_text())
+        target = next(r for r in info["presets"] if r["name"] == file.stem.replace("-", " "))
+        assert b.request("export", id=target["id"])["blob"] == saved["blob"]
+        blob = bytes.fromhex(saved["blob"])
+        assert zlib.crc32(blob) == saved["crc32"]
+        # Reject a missing cabinet even when its stored state is bypassed.
+        if file.stem == "Soft-OD":
+            assert b"open_1x12" in blob
+            bad = blob.replace(b"open_1x12", b"tf_dc30_u87")
+            b.request("import", 400, blob=bad.hex(), crc32=zlib.crc32(bad))
+            assert len(b.cli("list")["presets"]) == 10
     b.request("save", 403, id=1)
     b.request("rename", 403, id=1, name="迷星叫")
     b.request("delete", 403, id=10)

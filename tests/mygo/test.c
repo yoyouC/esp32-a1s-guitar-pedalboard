@@ -201,7 +201,7 @@ static void voices(void)
             }
         }
     }
-    assert(count == 25);
+    assert(count == 26);
     for (int i = 0; i <= RESET; i++) {
         s.page = i;
         frame(NULL);
@@ -299,11 +299,11 @@ static void limits(void)
     for (int i = 1; i < 20; i++)ui_event(&s, (event_t) {
         B, i
     });
-    assert(s.live.slot[2].model == 0 && s.preview == 1);
+    assert(s.live.slot[2].model == 0 && s.preview == 2);
     send_key(RELEASE);
-    assert(s.live.slot[2].model == 1 && s.preview == -1);
+    assert(s.live.slot[2].model == 2 && s.preview == -1);
     send_key(B);
-    assert(s.live.slot[2].model == 1);
+    assert(s.live.slot[2].model == 2);
     send_key(AB);
     send_key(AL);
     s.slot = 7;
@@ -409,6 +409,6 @@ int main(void)
     tones();
     actions();
     voices();
-    puts("PASS gestures, tuner, presets, 25 models, 9 pages");
+    puts("PASS gestures, tuner, presets, 26 models, 9 pages");
     return 0;
 }

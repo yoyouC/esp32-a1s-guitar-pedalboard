@@ -43,7 +43,8 @@
       "jsonModel": "esr13_od",
       "modelKeys": [
         "open_drive",
-        "open_clip"
+        "open_clip",
+        "open_svf"
       ],
       "bootKey": "open_drive",
       "label": "OD1",
@@ -59,7 +60,8 @@
       "jsonModel": "esr13_od",
       "modelKeys": [
         "open_drive",
-        "open_clip"
+        "open_clip",
+        "open_svf"
       ],
       "bootKey": "open_clip",
       "label": "OD2",
@@ -1177,6 +1179,26 @@
         }
       ],
       "short": "SPRING"
+    },
+    "open_svf": {
+      "wire": 57,
+      "name": "Open SVF",
+      "short": "OPEN SVF",
+      "controls": [
+        {
+          "name": "Gain",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ]
     }
   },
   "characters": [
