@@ -29,11 +29,6 @@
     "slot": "OD1 / OD2",
     "try_instead": "open_drive"
   },
-  "hizumi": {
-    "label": "Hizumi HZM-1.0",
-    "slot": "OD1 / OD2",
-    "try_instead": "open_clip"
-  },
   "tk_od1_main": {
     "label": "Tone King OD-1 · Main",
     "slot": "OD1 / OD2",
@@ -48,11 +43,6 @@
     "label": "Tone King OD-1 · Mini",
     "slot": "OD1 / OD2",
     "try_instead": "open_drive"
-  },
-  "ehx_soul_food": {
-    "label": "EHX Soul Food",
-    "slot": "OD1 / OD2",
-    "try_instead": "open_svf"
   },
   "suhr_riot": {
     "label": "Suhr Riot",
@@ -103,21 +93,6 @@
     "label": "Tone King Rhythm",
     "slot": "AMP",
     "try_instead": "open_clean"
-  },
-  "supro": {
-    "label": "Supro Black Magick",
-    "slot": "AMP",
-    "try_instead": "open_clean"
-  },
-  "laney_vc30_clean": {
-    "label": "Laney VC30 Clean",
-    "slot": "AMP",
-    "try_instead": "open_clean"
-  },
-  "laney_vc30_drive": {
-    "label": "Laney VC30 Drive",
-    "slot": "AMP",
-    "try_instead": "open_crunch"
   },
   "tf_dc30_r121": {
     "label": "DC30 G12H · R121",

@@ -33,13 +33,16 @@ def c(value):
 
 
 def parameter(control):
+    if control["type"] == "enum":
+        labels = [opt["label"].split(" · ")[0] for opt in control["choices"]]
+        return [control["name"], "", labels, 0, 1, 1, control["default"], 1, 0, 0]
     integer = control["type"] == "integer"
     display = control.get("display", control)
     unit = display.get("unit", control.get("unit", ""))
     lo, hi = display.get("min", control["min"]), display.get("max", control["max"])
     if integer and unit == "Hz":
         lo, hi = lo / 1000, hi / 1000
-    step = control.get("step", 1) if integer else 1
+    step = control.get("step", 1) if integer else display.get("step", 1)
     if unit == "Hz":
         step = .049 if integer else .05
     if unit == "ms" and not integer:
@@ -50,7 +53,7 @@ def parameter(control):
 
 def icon(index, model, runs):
     # RGB565. Index 0 in the pixel stream denotes transparency.
-    amp = model["wire"] in (55, 56)
+    amp = model["wire"] in (33, 39, 40, 55, 56)
     cab = "jsonValue" in model
     w, h = (56, 28) if cab else (60, 18) if amp else (18, 22)
     starts, knobs = [], []

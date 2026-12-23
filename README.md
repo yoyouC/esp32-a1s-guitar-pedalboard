@@ -2,16 +2,33 @@
 
 用 ESP32-A1S-ES8388、240 × 320 竖装 ST7789 屏幕和两颗按键运行十槽吉他效果链。可独立调音和保存，也能接入配套 Mac 串口控制器。Wi-Fi 关闭，默认上电静音。
 
-**0.12.0-rc1 为公开版候选。** 两块板共用同一套逻辑和目录，按构建目标选择不同接线与串口。两条板型分支保留各自的候选基线，目前指向同一代码提交。候选固件待实板验证。视频版中的部分模型和 IR 未随包提供，声音会不同。
+**0.12.1-rc1 为公开版候选。** 两块板共用同一套逻辑和目录，按构建目标选择不同接线与串口。两条板型分支保留各自的候选基线，目前指向同一代码提交。候选固件待实板验证。视频版的五款过载与箱头学生模型均已收录，Tone Factor 箱体保留占位。
+
+## 先试视频里的音色
+
+**[十份 Anon / Rana 预设与音色表](presets/mygo/README.md)** · [下载预设 ZIP](https://github.com/yoyouC/esp32-a1s-guitar-pedalboard/releases/download/v0.12.1-rc1/MYGO-Ten-Presets.zip) · [没有开发板时用自己的干声试听](https://github.com/yoyouC/esp32-lstm-audio-creator#readme)
+
+- Anon 的典型组合为 EHX Soul Food → Laney VC30 Clean 或 Drive。Rana 的失真与主音使用 Hizumi → Supro Black Magick。两种过载都能在 OD1、OD2 独立选择。
+- 公开副本保留十份原预设的 OD1 和 AMP 型号、开关与参数。OD2 继续旁路，预选本组过载。CAB 默认旁路，可手动开启预选的合成 IR。Rana Lead 的 Chorus 和 Delay 换用公共算法。整链音色会有差异。
+- 配套 [Mac 串口控制器](https://github.com/yoyouC/pedalboard-controller-mac) 用于连接开发板后导入、调音和另存。本组预设与下方九份出厂示例分开，刷入固件不会覆盖你的音色库。
+
+| 配套仓库 | 内容 |
+|---|---|
+| [pedalboard-dsp-core](https://github.com/yoyouC/pedalboard-dsp-core) | 十槽 DSP、[五个学生模型与来源](https://github.com/yoyouC/pedalboard-dsp-core/tree/main/asato/mygo)、合成 IR |
+| [pedalboard-controller-mac](https://github.com/yoyouC/pedalboard-controller-mac) | Mac USB 调音和预设管理 |
+| [esp32-lstm-audio-creator](https://github.com/yoyouC/esp32-lstm-audio-creator) | 合成信号训练示例、C99 导出与离线音色测试 |
+| [pedalboard-y4-hardware](https://github.com/yoyouC/pedalboard-y4-hardware) | 自制 Y4 原理图、PCB、Gerber 与贴装资料 |
+
+## 两种硬件
 
 | 选择板型 | 对应分支 | 在本仓根目录构建 | 串口 | 版本 |
 |---|---|---|---|---|
-| [Audio Kit 开发板](docs/boards/audio-kit.md) | `boards/audio-kit` | `./pedal build-lcd-v3` | 921600 | 0.12.0-open-kit-usb |
-| [Y4 自制板](docs/boards/y4.md) | `boards/y4` | `./pedal build-y4-v3` | 115200 | 0.12.0-open-y4-usb |
+| [Audio Kit 开发板](docs/boards/audio-kit.md) | `boards/audio-kit` | `./pedal build-lcd-v3` | 921600 | 0.12.1-open-kit-usb |
+| [Y4 自制板](docs/boards/y4.md) | `boards/y4` | `./pedal build-y4-v3` | 115200 | 0.12.1-open-y4-usb |
 
 ## 从音色开始
 
-Gate → Comp → OD1 → OD2 → Amp → Cab → EQ → Chorus → Delay → Reverb。48 kHz 单声道，每块 128 帧。两个 OD 可独立设置。完整的 26 种可选效果、单位和参数范围见 [控制目录](docs/controls/catalog.json)。
+Gate → Comp → OD1 → OD2 → Amp → Cab → EQ → Chorus → Delay → Reverb。48 kHz 单声道，每块 128 帧。两个 OD 可独立设置。完整的 31 种可选效果、单位和参数范围见 [控制目录](docs/controls/catalog.json)。
 
 1. P01 Init 为只读旁路预设。P02 Soft OD、P03 Hard Clip、P07 SVF 可分别试听三种独立过载。P06 Twin OD 示范两个过载串联。P02–P10 的出厂文件见 [示例预设](presets)，P11–P32 可继续新建。输入、输出和静音独立于音色。
 2. 在演奏页短按左右键切换预设，短按双键切换静音，长按右键进入链条。链条页短按左右键选槽，长按右键开关该槽，短按双键编辑参数，长按双键进入保存。第一次试听请先调低外接音箱音量。
@@ -35,7 +52,7 @@ Gate → Comp → OD1 → OD2 → Amp → Cab → EQ → Chorus → Delay → Re
 
 ## 串口和配套仓库
 
-Mac 应用见 `pedalboard-controller-mac` 的公开版 1.2.0。关闭其他串口应用后，也可用以下命令读取目录和导出。将 `PORT` 替换为实际端口，Audio Kit 改用 921600。
+Mac 应用见 `pedalboard-controller-mac` 的公开版 1.2.1。关闭其他串口应用后，也可用以下命令读取目录和导出。将 `PORT` 替换为实际端口，Audio Kit 改用 921600。
 
 ```sh
 ./pedal preset --port PORT --baud 115200 list

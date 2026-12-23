@@ -68,10 +68,12 @@ static bool target_esr13_test(void)
 {
     asato_model_coeff_t coeff = {0};
     asato_model_state_t state;
-    for (unsigned id = FX_OPTO; id < ASATO_MODEL_COUNT; ++id) {
+    unsigned tested = 0;
+    for (unsigned id = 0; id < ASATO_MODEL_COUNT; ++id) {
         const asato_model_info_t *info = asato_model_info(id);
-        if (id > FX_DYNA && id < OPEN_DRIVE) continue; // Reserved for time effects.
-        if (!info || !asato_model_prepare(id, &coeff, info->defaults, info->knob_count)) return false;
+        if (!info) continue;
+        ++tested;
+        if (!asato_model_prepare(id, &coeff, info->defaults, info->knob_count)) return false;
         asato_model_reset(id, &state);
         float x[128] = {.25f};
         asato_model_process(id, &state, &coeff, x, x, 128);
@@ -82,7 +84,7 @@ static bool target_esr13_test(void)
         }
         if (!signal) return false;
     }
-    return true;
+    return tested == 13; // 3 compressors, 5 drives and 5 amps.
 }
 static bool target_eq_test(uint32_t *eq_max, uint32_t *chain_max, uint32_t *transition_max)
 {

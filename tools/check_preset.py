@@ -45,13 +45,19 @@ def inspect_document(obj):
             hint = f"可试 {alternate}" if alternate else "请另选同类模型"
             errors.append(f"{prefix}（{state}）未提供。{hint}，需自行重新调音。")
             continue
-        controls = catalog["models"][key]["controls"]
+        model = catalog["models"][key]
+        controls = model["controls"]
         if len(controls) != count:
             raise ValueError(prefix + " parameter count mismatch")
         for ctl, value in zip(controls, values):
             if (not ctl["min"] <= value <= ctl["max"]
-                    or (ctl["type"] == "integer" and not value.is_integer())):
+                    or (ctl["type"] in ("integer", "enum") and not value.is_integer())):
                 raise ValueError(prefix + " parameter out of range")
+        if "regions" in model and not any(
+            all(lo <= value <= hi for (lo, hi), value in zip(region, values, strict=True))
+            for region in model["regions"]
+        ):
+            raise ValueError(prefix + " unsupported control combination")
     if pos != len(raw):
         raise ValueError("Unexpected trailing data")
     return errors

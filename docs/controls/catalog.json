@@ -44,7 +44,9 @@
       "modelKeys": [
         "open_drive",
         "open_clip",
-        "open_svf"
+        "open_svf",
+        "ehx_soul_food",
+        "hizumi"
       ],
       "bootKey": "open_drive",
       "label": "OD1",
@@ -61,7 +63,9 @@
       "modelKeys": [
         "open_drive",
         "open_clip",
-        "open_svf"
+        "open_svf",
+        "ehx_soul_food",
+        "hizumi"
       ],
       "bootKey": "open_clip",
       "label": "OD2",
@@ -77,7 +81,10 @@
       "jsonModel": "esr13_amp",
       "modelKeys": [
         "open_clean",
-        "open_crunch"
+        "open_crunch",
+        "laney_vc30_clean",
+        "laney_vc30_drive",
+        "supro"
       ],
       "bootKey": "open_clean",
       "label": "AMP",
@@ -1199,6 +1206,257 @@
           }
         }
       ]
+    },
+    "ehx_soul_food": {
+      "name": "EHX Soul Food",
+      "wire": 37,
+      "controls": [
+        {
+          "name": "Drive",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "SOUL FOOD"
+    },
+    "hizumi": {
+      "name": "Hizumi HZM-1.0",
+      "wire": 32,
+      "controls": [
+        {
+          "name": "Hizumi",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Range",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "HZM-1.0"
+    },
+    "laney_vc30_clean": {
+      "name": "Laney VC30 Clean",
+      "wire": 39,
+      "controls": [
+        {
+          "name": "Volume",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.375,
+          "uiStep": 0.001,
+          "display": {
+            "min": 2,
+            "max": 10,
+            "step": 0.1,
+            "unit": ""
+          }
+        },
+        {
+          "name": "Treble",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.25,
+          "uiStep": 0.001,
+          "display": {
+            "min": 4,
+            "max": 8,
+            "step": 0.1,
+            "unit": ""
+          }
+        },
+        {
+          "name": "Bass",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.6666666666666666,
+          "uiStep": 0.001,
+          "display": {
+            "min": 3,
+            "max": 6,
+            "step": 0.1,
+            "unit": ""
+          }
+        },
+        {
+          "name": "Bright",
+          "type": "enum",
+          "min": 0,
+          "max": 1,
+          "default": 1,
+          "choices": [
+            {
+              "value": 0,
+              "label": "Dark · TC6"
+            },
+            {
+              "value": 1,
+              "label": "Bright · TC4"
+            }
+          ]
+        }
+      ],
+      "regions": [
+        [
+          [
+            0,
+            0.625
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "short": "VC30 CLN"
+    },
+    "laney_vc30_drive": {
+      "name": "Laney VC30 Drive",
+      "wire": 40,
+      "controls": [
+        {
+          "name": "Gain",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 2,
+            "max": 10,
+            "step": 0.1,
+            "unit": ""
+          }
+        },
+        {
+          "name": "Master",
+          "type": "enum",
+          "min": 0,
+          "max": 1,
+          "default": 0,
+          "choices": [
+            {
+              "value": 0,
+              "label": "V3"
+            },
+            {
+              "value": 1,
+              "label": "V10"
+            }
+          ]
+        }
+      ],
+      "regions": [
+        [
+          [
+            0.25,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0.5
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "short": "VC30 DRV"
+    },
+    "supro": {
+      "name": "Supro Black Magick",
+      "wire": 33,
+      "controls": [
+        {
+          "name": "Drive",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        },
+        {
+          "name": "Tone",
+          "type": "float32",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "uiStep": 0.001,
+          "display": {
+            "min": 0,
+            "max": 100,
+            "unit": "%"
+          }
+        }
+      ],
+      "short": "BLK MAGICK"
     }
   },
   "characters": [

@@ -47,6 +47,32 @@ class Board:
         return reply.get("data")
 
 
+def mygo_bank(b):
+    files = sorted(Path("presets/mygo").glob("*.json"))
+    assert len(files) == 10
+    for i, file in enumerate(files, start=11):
+        assert b.cli("import", str(file))["id"] == i
+    b.simulate("restart")
+    for i, file in enumerate(files, start=11):
+        saved = json.loads(file.read_text())
+        b.cli("load", str(i))
+        assert b.cli("list")["current"] == i
+        assert b.request("export", id=i)["blob"] == saved["blob"]
+        blob = bytes.fromhex(saved["blob"])
+        amp = b"laney_vc30_clean"
+        if amp in blob:
+            # Change Bright to Dark without moving Treble into the legal range.
+            raw = bytearray(blob)
+            pos = raw.index(amp) + len(amp) + 3
+            struct.pack_into("<4f", raw, pos, .5, .25, .5, 0)
+            b.request("import", 400, blob=raw.hex(), crc32=zlib.crc32(raw))
+    b.cli("load", "1")
+    for i in range(20, 10, -1):
+        b.cli("delete", str(i))
+    assert len(b.cli("list")["presets"]) == 10
+    print("PASS ten MYGO imports, reboot, recall, byte-for-byte exports and VC30 checks")
+
+
 def run(b, folder):
     info = b.cli("list")
     assert len(info["presets"]) == 10 and info["current"] == 1 and info["writable"]
@@ -227,7 +253,9 @@ if __name__ == "__main__":
         subprocess.Popen([sys.argv[1]], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process,
     ):
         serial_smoke(sys.argv[1], Path(tmp))
-        run(Board(process), Path(tmp))
+        board = Board(process)
+        mygo_bank(board)
+        run(board, Path(tmp))
         process.stdin.close()
         assert process.wait(timeout=5) == 0
     print(

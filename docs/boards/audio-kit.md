@@ -8,7 +8,7 @@
 | RES / DC / CS | GPIO19 / GPIO22 / GPIO14 |
 | 左键 / 右键 | KEY1 GPIO36 / KEY6 GPIO5 |
 | 音频 | LINE IN 输入，EARPHONES 监听。按实际接线选输入声道 |
-| USB 串口 | 921600，版本 0.12.0-open-kit-usb |
+| USB 串口 | 921600，版本 0.12.1-open-kit-usb |
 
 按屏幕模组规格确认电源与背光，竖屏 240 × 320，测试时不插 microSD。仓库分支 `boards/audio-kit`，使用 `./pedal build-lcd-v3`。对应目录 `firmware/build/lcd-v3/`。
 

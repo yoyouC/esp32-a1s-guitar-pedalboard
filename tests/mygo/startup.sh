@@ -11,5 +11,5 @@ while read -r opt; do defines+=("-D$opt"); done < "$core/dsp/options.txt"
 cc -std=c17 -g -O2 -fno-strict-aliasing -ffp-contract=off -fsanitize=address,undefined \
    -Wall -Wextra -Werror "${defines[@]}" -I"$core/asato" -I"$core/dsp/include" \
    -I"$core/dsp/src" -I"$core/specs/pbm/v1" -I"$out/cab" "$core"/dsp/src/*.c \
-   "$core"/asato/*.c "$core"/asato/esr13/*.c tests/mygo/startup.c -lpthread -lm -o "$out/startup"
+   "$core"/asato/*.c "$core"/asato/esr13/*.c "$core"/asato/mygo/*.c tests/mygo/startup.c -lpthread -lm -o "$out/startup"
 "$out/startup"
