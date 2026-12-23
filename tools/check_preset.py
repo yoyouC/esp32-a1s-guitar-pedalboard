@@ -13,7 +13,12 @@ absent = json.loads((ROOT / "placeholders/models.json").read_text())
 
 
 def inspect(file):
-    obj = json.loads(file.read_text())
+    return inspect_document(json.loads(file.read_text(encoding="utf-8")))
+
+
+def inspect_document(obj):
+    if not isinstance(obj, dict):
+        raise ValueError("Expected an object")
     raw = bytes.fromhex(obj["blob"])
     if (obj["format"] != "mygo-preset-v1" or not 20 <= len(raw) <= 400 or raw[0] != 1
             or zlib.crc32(raw) != obj["crc32"]):
@@ -23,8 +28,12 @@ def inspect(file):
     for slot in catalog["slots"]:
         end = raw.index(0, pos)
         key = raw[pos:end].decode("ascii")
+        if end + 3 > len(raw):
+            raise ValueError("Incomplete slot header")
         enabled, count = struct.unpack_from("BB", raw, end+1)
         pos = end+3
+        if pos + 4*count > len(raw):
+            raise ValueError("Incomplete parameter list")
         values = struct.unpack_from(f"<{count}f", raw, pos)
         pos += 4*count
         if enabled not in (0, 1) or not all(map(math.isfinite, values)):

@@ -1,0 +1,13 @@
+MYGO Pedalboard · Community edition
+Original software licensed under Apache-2.0.
+Cabinet impulse responses by Darwin's Cat (https://darwinscat.com/felitronics/ir/guitar-cab-free-irs).
+Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Source WAV files preserved. The build trims leading silence, prepares 1024 taps
+and converts them to 128-frame frequency-domain partitions. These are synthetic cabinets.
+Keep this attribution with firmware distributions.
+
+The LCD includes glyphs derived from Fusion Pixel and related fonts. See
+tools/mygo/FONT-LICENSES.txt for the applicable credits and license texts.
+This project is an independent community project. No affiliation is implied.
+The build uses ESP-IDF 5.5.6 and esp_codec_dev 1.6.2. Their components and
+dependencies retain their respective licenses.

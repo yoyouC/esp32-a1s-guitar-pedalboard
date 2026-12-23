@@ -7,7 +7,7 @@ test -f largest.bin
 { printf '\012\037'; cat largest.bin; } > move.bin
 {
     echo key,type,encoding,value
-    echo mygo_presets,namespace,,
+    echo mygo_open_v1,namespace,,
     for i in {1..31}; do echo "p$i,file,binary,largest.bin"; done
     echo move_v1,file,binary,move.bin
 } > capacity.csv

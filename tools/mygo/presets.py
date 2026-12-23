@@ -9,6 +9,8 @@ from pathlib import Path
 import serial
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests/hardware"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from check_preset import inspect_document  # noqa: E402
 from probe_serial import Probe  # noqa: E402
 
 FORMAT = "mygo-preset-v1"
@@ -48,6 +50,9 @@ def execute(probe, args):
         blob = bytes.fromhex(document["blob"])
         if not 20 <= len(blob) <= 512 or zlib.crc32(blob) != document["crc32"]:
             raise ValueError("Invalid preset size or CRC32")
+        missing = inspect_document(document)
+        if missing:
+            raise ValueError("\n".join(missing))
         fields.update(blob=blob.hex(), crc32=document["crc32"])
     if command not in ("list", "get", "export"):
         state = probe.data("preset.list")
